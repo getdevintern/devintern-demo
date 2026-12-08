@@ -4,6 +4,9 @@ h1 { font-size: 28px; }
 form { display: flex; gap: 8px; }
 input#title { flex: 1; padding: 8px 10px; border: 1px solid #ccd; border-radius: 6px; }
 button { padding: 8px 12px; border: 0; border-radius: 6px; background: #1d2433; color: white; cursor: pointer; }
+nav { display: flex; gap: 4px; margin-top: 16px; }
+nav a { padding: 4px 10px; border-radius: 6px; color: #1d2433; text-decoration: none; }
+nav a[aria-current] { background: #1d2433; color: white; }
 ul { list-style: none; padding: 0; }
 li { display: flex; align-items: center; gap: 8px; padding: 10px 0; border-bottom: 1px solid #e3e5ea; }
 li span { flex: 1; }

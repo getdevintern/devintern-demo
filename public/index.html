@@ -13,6 +13,11 @@
         <input id="title" placeholder="What needs doing?" autocomplete="off" />
         <button type="submit">Add</button>
       </form>
+      <nav id="filters" aria-label="Filter tasks">
+        <a href="#all" data-filter="all">All</a>
+        <a href="#active" data-filter="active">Active</a>
+        <a href="#done" data-filter="done">Done</a>
+      </nav>
       <ul id="tasks"></ul>
     </main>
     <script type="module" src="/app.js"></script>
