@@ -18,7 +18,11 @@ export function createApp(store = new TaskStore()) {
     const id = match[1] ? Number(match[1]) : undefined;
 
     if (req.method === "GET" && id === undefined) {
-      return json(store.list());
+      const status = url.searchParams.get("status");
+      if (status !== null && status !== "active" && status !== "done") {
+        return json({ error: "status must be active or done" }, 400);
+      }
+      return json(store.list(status ?? undefined));
     }
     if (req.method === "POST" && id === undefined) {
       const body = (await req.json().catch(() => ({}))) as { title?: unknown };

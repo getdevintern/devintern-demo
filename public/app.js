@@ -1,11 +1,30 @@
+import { filterFromHash, filterLabel, filterTasks } from "./filters.js";
+
 const list = document.querySelector("#tasks");
 const form = document.querySelector("#new-task");
 const input = document.querySelector("#title");
+const filterLinks = document.querySelectorAll("#filters a");
+
+let tasks = [];
 
 async function load() {
-  const tasks = await (await fetch("/api/tasks")).json();
+  tasks = await (await fetch("/api/tasks")).json();
+  render();
+}
+
+function render() {
+  const selected = filterFromHash(location.hash);
+  for (const link of filterLinks) {
+    const name = filterFromHash(link.hash);
+    link.textContent = filterLabel(tasks, name);
+    if (name === selected) {
+      link.setAttribute("aria-current", "true");
+    } else {
+      link.removeAttribute("aria-current");
+    }
+  }
   list.replaceChildren(
-    ...tasks.map((task) => {
+    ...filterTasks(tasks, selected).map((task) => {
       const li = document.createElement("li");
       li.className = task.done ? "done" : "";
 
@@ -45,5 +64,7 @@ form.addEventListener("submit", async (event) => {
   input.value = "";
   load();
 });
+
+window.addEventListener("hashchange", render);
 
 load();
