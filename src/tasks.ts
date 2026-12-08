@@ -5,12 +5,17 @@ export interface Task {
   createdAt: string;
 }
 
+export type TaskStatus = "active" | "done";
+
 export class TaskStore {
   private tasks: Task[] = [];
   private nextId = 1;
 
-  list(): Task[] {
-    return [...this.tasks];
+  list(status?: TaskStatus): Task[] {
+    if (!status) {
+      return [...this.tasks];
+    }
+    return this.tasks.filter((t) => t.done === (status === "done"));
   }
 
   add(title: string): Task {

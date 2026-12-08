@@ -13,6 +13,16 @@ describe("TaskStore", () => {
     expect(() => new TaskStore().add("   ")).toThrow("Title is required");
   });
 
+  test("lists tasks by status", () => {
+    const store = new TaskStore();
+    store.add("Open");
+    store.toggle(store.add("Finished").id);
+
+    expect(store.list().map((t) => t.title)).toEqual(["Open", "Finished"]);
+    expect(store.list("active").map((t) => t.title)).toEqual(["Open"]);
+    expect(store.list("done").map((t) => t.title)).toEqual(["Finished"]);
+  });
+
   test("toggles and removes tasks", () => {
     const store = new TaskStore();
     const { id } = store.add("Ship it");
